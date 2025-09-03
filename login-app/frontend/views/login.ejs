@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>SwiftBasket</h2>
+        <form id="loginForm" method="POST" action="/api/auth/login">
+            <input type="text" name="email" id="email" placeholder="Email address" required>
+            <input type="text" name="phone" id="phone" placeholder="Phone Number" required>
+            <input type="password" name="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <hr />
+        <span><a href="/forgot-password">Forget Password</a></span>
+    </div>
+    <script src="/js/login.js"></script>
+</body>
+</html>

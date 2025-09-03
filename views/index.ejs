@@ -1,0 +1,986 @@
+
+<%- include("partials/header.ejs") %>
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBasket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <style>
+
+      
+   .have{
+    display:flex;
+    gap:5%;
+   }
+   
+   .you{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content: center;
+    align-items: center;
+}
+   .no{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content: center;
+    align-items: center;
+    gap:20px;
+}
+.focus{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction:column;
+}
+.nattu{
+    color:linear-gradient(300deg,#00bfff,#ff4c68,#ef8172);
+    animation:gradient-animation 10s ease infinite;
+}
+.have{
+    display:flex;
+    gap:5%;
+}
+.ground{
+    display: flex;
+    justify-content: center;
+}
+.uytr{
+    display:flex;
+    gap:10%;
+    border:10px solid white;
+    margin-left:3%;
+    justify-content: center;
+    align-items: center;
+    
+    
+}
+.hockey{
+  background-image: url("data:image/svg+xml,<svg id='patternId' width='100%' height='100%' xmlns='http://www.w3.org/2000/svg'><defs><pattern id='a' patternUnits='userSpaceOnUse' width='60' height='30' patternTransform='scale(2) rotate(0)'><rect x='0' y='0' width='100%' height='100%' fill='hsla(240,6.7%,17.6%,1)'/><path d='M1-6.5v13h28v-13H1zm15 15v13h28v-13H16zm-15 15v13h28v-13H1z'  stroke-width='1' stroke='none' fill='hsla(47,80.9%,61%,1)'/><path d='M31-6.5v13h28v-13H31zm-45 15v13h28v-13h-28zm60 0v13h28v-13H46zm-15 15v13h28v-13H31z'  stroke-width='1' stroke='none' fill='hsla(4.1,89.6%,58.4%,1)'/></pattern></defs><rect width='800%' height='800%' transform='translate(0,0)' fill='url(%23a)'/></svg>");
+  height:500px;
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+}
+
+#recipeContainer {
+  background-color: white;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card {
+  background: url("../images/whisper-img.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: var(--card-width);
+  height: var(--card-height);
+  padding: 3px;
+  position: relative;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  display: flex;
+  font-size: 1.5em;
+  color: rgb(88 199 250 / 0%);
+  font-family: "Gloria Hallelujah", cursive;
+}
+.user{color: white;
+  font-size: 24px;
+  font-family: "Titan One", cursive;
+}
+.one:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+    border-radius: 40%;
+
+}
+.two:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+  border-radius: 40%;
+}
+.three:hover{
+  height:220px;
+  width:20%;
+  z-index:2;
+  border-radius: 40%;
+
+}
+.four:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+    border-radius: 40%;
+
+}
+.five:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+}
+.six:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+}
+
+.seven:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+    border-radius: 40%;
+
+}
+.eight:hover{
+  height:220px;
+  width:25%;
+  z-index:2%;
+    border-radius: 40%;
+
+}
+.nine:hover{
+  height:220px;
+  width:20%;
+  z-index:2%;
+    border-radius: 40%;
+
+}
+.ri:hover{
+  height:150px;
+  width:180px;
+}
+.sh:hover{
+  height:150px;
+  width:180px;
+}
+.ab:hover{
+  height:150px;
+  width:180px;
+}
+.h:hover{
+  height:150px;
+  width:180px;
+}
+.j:hover{
+  height:150px;
+  width:180px;
+}
+
+.h:hover{
+  height:150px;
+  width:180px;
+}
+.a:hover{
+  height:150px;
+  width:180px;
+}
+.n:hover{
+  height:150px;
+  width:180px;
+}
+.u:hover{
+  height:150px;
+  width:180px;
+}
+.p:hover{
+  height:150px;
+  width:180px;
+}
+.m:hover{
+  height:150px;
+  width:180px;
+}
+.r:hover{
+  height:150px;
+  width:180px;
+}
+.havenot{
+  display:flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-content: center;
+  gap:50px;
+  background-color: white;
+    
+}
+.sumukh:hover{
+   height:120px;
+  width:120px; 
+  font-variant: small-caps;
+}
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #28a745;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+        }
+.notification.show {
+            transform: translateX(0);
+        }
+           body {
+      margin: 0;
+      font-family: comic;
+    }
+
+    .features-bar {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      align-items: center;
+      background-color: #FFB343; /* 🔸 Updated: Golden background */
+      padding: 20px;
+      border-top: 2px solid #010922;   /* Dark Blue Border */
+      border-bottom: 2px solid #010614;
+    }
+
+    .feature {
+      text-align: center;
+      color: white;
+      letter-spacing:2px;
+      font-weight:900;
+      text-shadow:2px 1px 1px black;
+    }
+
+    .feature i {
+      font-size: 36px;
+      color: black; /* Sky Blue Icons*/
+      margin-bottom: 8px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .feature span {
+      color: #4272FF; 
+      font-weight: 900;
+      letter-spacing:2px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .features-bar {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+
+
+     </style>
+ </head>
+ <body style="box-sizing: border-box;" >
+   <div class="notification" id="notification">
+        Feature activated successfully! 🎉
+    </div>
+
+   <!-- <nav style="background-color: white; padding:5px 10px;" class="nav">
+      <ul class="list">
+     <marquee class="yuo" direction="left" loop="infinite"> -->
+        <!-- <div class="havenot"> -->
+        <!-- <div > -->
+        <!-- <img class="sumukh" src="images/corousel1.jpeg" alt="bootstrap" width="50" height="60"> -->
+    
+          <!-- <li style="list-style-type:none;" class="li1">Fashion</li> -->
+        
+        </div>
+        <div>
+          <!-- <img class="sumukh" src="images/Mobile.jpeg" alt="bootstrap" width="50" height="60"> -->
+          <!-- <li style="list-style-type: none;" class="li2">Mobile</li> -->
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/homeies.jpeg" alt="bootstrap" width="50" height="60"> -->
+          <!-- <li style="list-style-type: none;" class="li3">Home</li> -->
+
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/deal.jpeg" alt="bootstrap" width="50" height="60"> -->
+          <!-- <li style="list-style-type: none;" class="li4">Deals</li> -->
+
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/electronics.jpeg" alt="bootstrap" width="50" height="60"> -->
+          <!-- <li style="list-style-type: none;" class="li3">Electronics</li> -->
+
+        </div>
+
+         <div>
+      <!-- <img class="sumukh" src="images/grocery.jpeg" alt="bootstrap" width="50" height="60"> -->
+      <!-- <p>Grocery</p> -->
+      </div>
+
+       <div>
+      <!-- <img class="sumukh" src="images/beauty.jpeg" alt="bootstrap" width="50" height="60"> -->
+      <!-- <p>Beauty</p> -->
+      </div>
+
+       <!-- <div>
+      <img class="sumukh" src="images/konkan.jpg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Grocery</p> -->
+      <!-- </div> -->
+
+       <div>
+      <!-- <img class="sumukh" src="images/books.jpeg" alt="bootstrap" width="50" height="60"> -->
+      <!-- <p>Books</p> -->
+      </div>
+
+
+       <div>
+      <!-- <img class="sumukh" src="images/gift card.jpg" alt="bootstrap" width="50" height="60"> -->
+      <!-- <p>Gift cards</p> -->
+      </div>
+
+       <div>
+      <!-- <img class="sumukh" src="images/toys.jpeg" alt="bootstrap" width="50" height="60"> -->
+      <!-- <p>Toys</p> -->
+      </div>
+
+       <div>
+      <!-- <img class="sumukh" src="images/appliances.jpeg" alt="bootstrap" width="50" height="60"> -->
+      <!-- <p>Appliances</p> -->
+      </div>
+       <!-- <div class="havenot">
+        <div > -->
+        <!-- <img class="sumukh" src="images/corousel1.jpg" alt="bootstrap" width="100" height="100"> -->
+    
+          <!-- <li style="list-style-type:none;" class="li1">Fashion</li> -->
+        
+        </div>
+        <!-- <div>
+          <img class="sumukh" src="images/Mobile.jpeg" alt="bootstrap" width="100" height="100">
+           <li style="list-style-type: none;" class="li2">Mobile</li> -->
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/homeies.jpeg" alt="bootstrap" width="100" height="100"> -->
+          <!-- <li style="list-style-type: none;" class="li3">Home</li> -->
+
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/deal.jpeg" alt="bootstrap" width="100" height="100"> -->
+          <!-- <li style="list-style-type: none;" class="li4">Deals</li> -->
+
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/electronics.jpeg" alt="bootstrap" width="100" height="100"> -->
+          <!-- <li style="list-style-type: none;" class="li3">Electronics</li> -->
+
+        </div>
+
+        <div>
+          <!-- <img class="sumukh" src="images/homeies.jpeg" alt="bootstrap" width="100" height="100"> -->
+          <!-- <li style="list-style-type: none;" class="li3">Home</li> -->
+
+        </div>
+         <div>
+      <!-- <img class="sumukh" src="images/grocery.jpeg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Grocery</p> -->
+      </div>
+
+       <div>
+      <!-- <img class="sumukh" src="images/beauty.jpeg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Beauty</p> -->
+      </div>
+
+       <!-- <div>
+      <img class="sumukh" src="images/konkan.jpg" alt="bootstrap" width="100" height="100">
+      <p>Grocery</p> -->
+      <!-- </div> -->
+
+       <div>
+      <!-- <img class="sumukh" src="images/books.jpeg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Books</p> -->
+      </div>
+
+
+       <div>
+      <!-- <img class="sumukh" src="images/gift card.jpg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Gift cards</p> -->
+      </div>
+
+       <div>
+      <!-- <img class="sumukh" src="images/toys.jpeg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Toys</p> -->
+      </div>
+
+       <div>
+      <!-- <img class="sumukh" src="images/appliances.jpeg" alt="bootstrap" width="100" height="100"> -->
+      <!-- <p>Appliances</p> -->
+      </div> 
+  <!-- </marquee> -->
+      </ul>
+   </nav> 
+
+
+<br />
+
+
+
+
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+        <div class="you">
+      <!-- <img style="display:flex; justify-content: center; align-items: center;" src="images/caurosole1.jpeg" class="d-block w-20 " alt="kl" width="300px" height="400px">  -->
+      <div style="display:flex; flex-wrap: wrap; justify-content: center; align-items: center;">
+      <!-- <img src="images/coursel1.jpeg" class="d-block w-20 " alt="kl" width="400px" height="400px">  -->
+      <img style="overflow: hidden;"  src="images/f61.jpeg" class=" " alt="kl" width="100%" height="500px">
+      </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+        <div class="no">
+      <img style="overflow: hidden;" src="images/f59.jpg" class="" alt="rahul" width="100%" height="500px">
+      <!-- <img src="images/abc2.jpeg" class="d-block w-20" alt="rahul" width="400px" height="400px">
+      <img src="images/abc3.jpg" class="d-block w-20" alt="rahul" width="400px" height="400px">  -->
+      </div>
+    </div>
+    <div class="carousel-item">
+       <div class="no">
+      <img style="overflow: hidden;" src="images/f60.jpeg" class="" alt="rahul" width="100%" height="500px">
+      <!-- <img src="images/abc5.jpeg" class="d-block w-20" alt="rahul" width="400px" height="400px">
+      <img src="images/abc6.jpeg" class="d-block w-20" alt="rahul" width="400px" height="400px"> -->
+      </div>
+    </div>
+
+    </div> 
+  </div>
+  <hr />
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<button style="height:380px; width:320px;margin-left:3%;">
+  <h2 style="color:rgb(243,161,10);font-weight: bold; font-style: italic;">HEADSETS </h2>
+  <img onclick="window.location.href='/fashion';" src="images/headset.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';" src="images/h2.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';" src="images/h3.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';" src="images/h4.jpeg" height="140px" width="140px">
+
+</button>
+
+<button style="height:380px; width:320px;margin-left:3%; ">
+  <h2 style="color:rgb(243,161,10);font-weight: bold; font-style: italic;">Decoration </h2>
+  <img onclick="window.location.href='/fashion';" src="images/h5.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';" src="images/h6.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';" src="images/h7.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';" src="images/photos.jpeg" height="140px" width="140px">
+</button>
+
+<button style="height:380px; width:320px;margin-left:3%; ">
+  <h2 style="color:rgb(243,161,10);font-weight: bold; font-style: italic;">Appliances </h2>
+  <img onclick="window.location.href='/electronics';" src="images/h8.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/electronics';" src="images/h9.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/electronics';" src="images/h10.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/electronics';" src="images/h11.jpeg" height="140px" width="140px">
+</button>
+
+<button style="height:380px; width:320px;margin-left:3%; ">
+  <h2 style="color:rgb(243,161,10);font-weight: bold; font-style: italic;">Fashion </h2>
+  <img onclick="window.location.href='/fashion';"   src="images/h12.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';"  src="images/h13.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';"  src="images/h14.jpeg" height="140px" width="140px">
+  <img onclick="window.location.href='/fashion';"  src="images/h15.jpeg" height="140px" width="140px">
+</button>
+
+<br />
+<div class="features-bar">
+  <div class="feature">
+    <i class="fas fa-truck-fast"></i>
+    <strong>FREE DELIVERY</strong>
+    <span>on first order</span>
+  </div>
+  <div class="feature">
+    <i class="fas fa-hand-holding-usd"></i>
+    <strong>PAY ON</strong>
+    <span>delivery</span>
+  </div>
+  <div class="feature">
+    <i class="fas fa-rotate-left"></i>
+    <strong>EASY RETURN</strong>
+    <span>within 7 days</span>
+  </div>
+</div>
+
+  <br />
+
+  
+
+    <h2 style="color:white;text-align: center;">Super Value Days &#65372 Up to 60% off &#65372 Daily essentials</h2>
+  <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <div style="display: flex; background-color: white; margin-left:2%; gap:3%;">
+      <img src="images/h25.jpeg" class="d-block " alt="p" width="15%" height="200px">
+      <img src="images/h26.jpeg" class="d-block " alt="p" width="15%" height="200px">
+            <img src="images/h27.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                  <img src="images/h28.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                        <img src="images/h29.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                              <img src="images/h30.jpg" class="d-block " alt="p" width="15%" height="200px">
+
+      </div>
+    </div>
+    <div class="carousel-item">
+       <div style="display: flex;background-color: white;margin-left:2%; gap:3%;">
+      <img src="images/h31.jpeg" class="d-block " alt="p" width="15%" height="200px">
+      <img src="images/h32.jpeg" class="d-block " alt="p" width="15%" height="200px">
+            <img src="images/h33.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                  <img src="images/h34.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                        <img src="images/h35.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                              <img src="images/h36.jpeg" class="d-block " alt="p" width="15%" height="200px">
+
+      </div>
+    </div>
+    <div class="carousel-item">
+       <div style="display: flex; background-color: white; margin-left:2%; gap:3%;">
+      <img src="images/p14.jpeg" class="d-block " alt="p" width="15%" height="200px">
+      <img src="images/p15.jpeg" class="d-block " alt="p" width="15%" height="200px">
+            <img src="images/p16.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                  <img src="images/p17.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                        <img src="images/p18.jpeg" class="d-block " alt="p" width="15%" height="200px">
+                        <img src="images/p19.jpeg" class="d-block " alt="p" width="15%" height="200px">
+
+
+      </div>  
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<br />
+
+<br />
+  <h2 style="color:black;text-align: center;">Super Value Days &#65372 Up to 60% off &#65372 Daily essentials</h2>
+  <hr />
+  <button class="klala" style="width:100%;">
+    <div class="uytr">
+      <img onclick="window.location.href='/';" class="one" src="images/food.jpeg" width="15%" height="200px">
+      <img onclick="window.location.href='/';" class="two" src="images/food3.jpeg" width="15%" height="200px">
+      <img onclick="window.location.href='/';" class="three" src="images/food2.jpeg" width="15%" height="200px">
+      
+
+      </div>
+      <hr />
+       <div class="uytr">
+      <img class="four" src="images/food4.jpeg" width="15%" height="200px">
+      <img class="five" src="images/food5.jpeg" width="15%" height="200px">
+      <img class="six" src="images/food6.jpeg" width="15%" height="200px">
+      </div>
+      <hr />
+       <div class="uytr">
+      <img class="seven" src="images/food7.jpg" width="15%" height="200px">
+      <img class="eight" src="images/food8.jpeg" width="15%" height="200px">
+      <img class="nine" src="images/food9.jpeg" width="15%" height="200px">
+      </div>
+      <hr />
+    </button>
+<br />
+<div class="grid" style="display:flex; gap:20px; justify-content: center; align-items: center;">
+    <div>
+    <div class="grid1">
+        <img onclick="window.location.href='/mobile';" src="images/p13.jpeg" alt="k" height="auto" width="auto" class="gridimg">
+    </div>
+     <div class="grid1">
+        <img onclick="window.location.href='/mobile';" style="margin-top: 2%;" src="images/p14.jpeg" alt="k" height="auto" width="auto" class="gridimg">
+    </div>
+    </div>
+<div>
+        <img onclick="window.location.href='/mobile';" src="images/p15.jpeg" alt="l" height="auto" width="auto" class="grid2">
+        </div>
+
+        <div>
+    <div class="grid1">
+        <img onclick="window.location.href='/mobile';" src="images/p16.jpeg" alt="k" height="auto" width="auto" class="gridimg">
+    </div>
+     <div class="grid1">
+        <img onclick="window.location.href='/mobile';" style="margin-top: 2%;" src="images/p17.jpeg" alt="k" height="auto" width="auto" class="gridimg">
+    </div>
+    </div>
+</div>
+<br />
+
+    <h2 style="color: white;text-align: center;">Curated sections for you </h2>
+    <button style="width:80%; display: flex; margin-left:10%;">
+      <div style="width:30%;margin-left:5%;">
+      <img src="images/h16.jpeg" height="200px">
+      <h2 style="font-size:15px;">Tyre and rim care</h2>
+      </div>
+      <div style="width:30%;margin-left:10%;">
+        <img src="images/h17.jpeg" height="200px">
+        <h2 style="font-size:15px;">Cleaning accessories</h2>
+        </div>
+
+        <div style="width:30%;margin-left:5%;">
+        <img src="images/h18.jpeg" height="200px">
+        <h2 style="font-size:15px;">Helmet</h2>
+        </div>
+      </button>
+      <hr />
+
+      <button style="width:80%; display: flex; margin-left:10%;">
+      <div style="width:30%;margin-left:5%;">
+      <img src="images/h19.jpeg" height="200px">
+      <h2 style="font-size:15px;">Vaccum Cleaner</h2>
+      </div>
+      <div style="width:30%;margin-left:10%;">
+        <img src="images/h20.jpeg" height="200px">
+        <h2 style="font-size:15px;">Sony TV 4K HDR</h2>
+        </div>
+
+        <div style="width:30%;margin-left:5%;">
+        <img src="images/h21.jpeg" height="200px">
+        <h2 style="font-size:15px;">Samsung HD Smart TV</h2>
+        </div>
+      </button>
+
+      <hr />
+
+      <button style="width:80%; display: flex; margin-left:10%;">
+      <div style="width:30%;margin-left:5%;">
+      <img src="images/h22.jpeg" height="200px">
+      <h2 style="font-size:15px;">Canon Camera &#65372 <br />Starting &#8377 99,999.</h2>
+      </div>
+      <div style="width:30%;margin-left:10%;">
+        <img src="images/h23.jpeg" height="200px">
+        <h2 style="font-size:15px;">Nikon Cameras & <br /> more &#65372 Under &#8377 1,20,000</h2>
+        </div>
+
+        <div style="width:30%;margin-left:5%;">
+        <img class="doggy" src="images/h24.jpeg" height="200px">
+        <h2 style="font-size:15px;">Electrical ToothBrush &#65372 <br /> &#8377 1,999</h2>
+        </div>
+      </button>
+      <hr />
+
+      <p style="color:black; background-color: white;font-size: 30px;font-weight:bold;letter-spacing: 3px; background-color: #C0C0C0;padding: 10px;">Sports,HeathCare and more</p>
+<marquee direction="left" loop="">
+  <div style="display: flex; gap:3%;">
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+    <p style="color:red;font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red;font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red;font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red;font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+</div>
+  </marquee>
+      <div style="display: flex; gap:10px; border:2px solid black; padding:2%;background-color:white;">
+
+      <div style="border:2px dotted white; width:200px; background-color:white;">
+        <img onclick="window.location.href='/grocery';"  class="ri" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h37.jpeg" height="100px" width="160px">
+        <!-- <p id="hello"  style="color:rgb(243, 161, 10); font-size: 20px; ">Hello</p>
+        <button  style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);" ></button>
+        <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="sh" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h38.jpeg" height="120px" width="180px">
+        <!-- <p id="hello2" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p> -->
+        <!-- <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button> -->
+         <a href="/cart">
+        <!-- <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button> -->
+        </a>
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="ab" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h39.jpeg" height="120px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+       <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a>       -->
+        
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="h" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h40.jpeg" height="120px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button> -->
+        
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/fashion';" class="j" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h41.jpeg" height="120px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="h" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h42.jpeg" height="120px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+      </marquee>
+      </div>
+
+<br />
+      <p style="color:black; background-color: white;font-size: 25px;font-weight:bold;font-size: 30px;font-weight:bold;letter-spacing: 3px; background-color: #C0C0C0;padding: 10px;">Beauty,Food,Toy and more</p>
+<marquee direction="left" loop="">
+  <div style="display: flex; gap:3%;">
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+    <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+</div>
+  </marquee>
+      <div style="display: flex; gap:10px; border:2px solid black; padding:2%;background-color:white;">
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="a" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h43.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="n" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h44.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="u" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h45.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="p" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h46.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+        <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a>       -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/grocery';" class="a" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h47.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/fashion';" class="m" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h48.jpeg" height="100px" width="180px">
+        <!-- <p i="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+      </marquee>
+      </div>
+      
+<br />
+
+      <p style="color:black; background-color: white;font-size: 25px;font-weight:bold;font-size: 30px;font-weight:bold;letter-spacing: 3px;background-color: #C0C0C0;padding: 10px;">Appliances,Headset, more</p>
+<marquee direction="left" loop="">
+  <div style="display: flex; gap:3%;">
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+    <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+</div>
+  </marquee>
+      <div style="display: flex; gap:10px; border:2px solid black; padding:2%;background-color:white">
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h49.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);" class="added">Add to Cart</button> -->
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h50.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h51.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h52.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h53.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h54.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      </div>
+<br />
+      <p style="color:black; background-color: white;font-size: 25px;font-weight:bold;font-size: 30px;font-weight:bold;letter-spacing: 3px; background-color: #C0C0C0;padding: 10px;">Home Appliances and Electronics</p>
+<marquee direction="left" loop="">
+  <div style="display: flex; gap:3%;">
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+    <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+  <p style="color:red; font-size: 25px;"><em>Summer Sale is going on 20% off on all Products</em></p>
+</div>
+  </marquee>
+      <div style="display: flex; gap:10px;border:2px solid black; padding:2%;background-color:white;">
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/mobile';" class="r" src="images/p6.jpeg" height="120px" width="180px">
+        <!-- <p style="color:rgb(243, 161, 10); font-size: 16px; font-weight: bold;">Special Offer: Save 10% on this item!</p> <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p> -->
+        <!-- <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button> -->
+         <!-- <a href="/cart"> -->
+        <!-- <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button> -->
+        <!-- </a> -->
+      </div>
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h55.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h60.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:3%;margin-top:2%;background-color: #C0C0C0;" src="images/h57.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h58.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10); font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a> -->
+      </div>
+
+      <div style="border:2px dotted white; width:200px; background-color:white;margin-left:3%;">
+        <img onclick="window.location.href='/electronics';" class="r" style="margin-left:4%;margin-top:2%;background-color: #C0C0C0;" src="images/h59.jpeg" height="100px" width="180px">
+        <!-- <p id="hello" style="color:rgb(243, 161, 10);font-size: 20px;">Description about item</p>
+        <button style="border-radius:40%;background-color:rgb(243, 161, 10);">Buy</button>
+         <a href="/cart">
+        <button onclick="AddTocart()"  class="added" id="click">Add to Cart</button>
+        </a>        -->
+      </div>
+      </div>
+      
+
+
+
+      </div>
+      
+      
+      
+    <script>
+      function AddTocart(){
+        const desc=document.getElementById("hello").innerText;
+        localStorage.setItem("productdesc",desc);
+        window.location.href="cart.ejs";
+      }
+
+      function AddTocart(){
+        const desc=document.getElementById("hello2").innerText;
+        localStorage.setItem("productdesc",desc);
+        window.location.href="cart.ejs";
+      }
+
+       setTimeout(() => {
+            showNotification('Welcome to SwiftBasket');
+        }, 1000);
+
+      </script>
+  
+
+
+<%- include("partials/footer.ejs") %>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+ </body>
+ </html>
+

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Your Own Choice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: fit-content;
+        }
+
+        .control-panel h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .results-section h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .recommendation-card h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .recommendation-card p {
+            color: #718096;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .recommendation-card .genre {
+            background: #e6fffa;
+            color: #234e52;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .recommendation-card .rating {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #c53030;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #22543d;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .recommendations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Get Your Own Choice</h1>
+            <p></p>
+        </div>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h2>Get Recommendations</h2>
+                
+                <div class="form-group">
+                    <label for="recommendationType">Recommendation Type:</label>
+                    <select id="recommendationType">
+                        <option value="collaborative">Collaborative Filtering</option>
+                        <option value="content">Content-Based</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="popular">Popular Items</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="userIdGroup">
+                    <label for="userId">User ID:</label>
+                    <select id="userId">
+                        <option value="1">Item 1 (Clothes)</option>
+                        <option value="2">Item 2 (Mobile)</option>
+                        <option value="3">Item 3 (Appliances)</option>
+                        <option value="4">Item 4 (Television)</option>
+                        <option value="5">Item 5 (Laptop)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="itemIdGroup" style="display: none;">
+                    <label for="itemId">Based on Item:</label>
+                    <select id="itemId">
+                        <option value="1">The Matrix</option>
+                        <option value="2">Inception</option>
+                        <option value="3">The Notebook</option>
+                        <option value="4">Avengers</option>
+                        <option value="5">Titanic</option>
+                        <option value="6">Interstellar</option>
+                        <option value="7">The Dark Knight</option>
+                        <option value="8">Forrest Gump</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="numRecommendations">Number of Recommendations:</label>
+                    <input type="range" id="numRecommendations" min="1" max="10" value="5">
+                    <span id="numDisplay">5</span>
+                </div>
+
+                <button class="btn" onclick="getRecommendations()">
+                    Get Recommendations
+                </button>
+            </div>
+
+            <div class="results-section">
+                <h2>Recommendations</h2>
+                <div id="recommendationsContainer">
+                    <p style="text-align: center; color: #718096; padding: 40px;">
+                        Select your preferences and click "Get Recommendations" to see results
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Backend simulation - In real implementation, this would be your API
+        class RecommendationBackend {
+            constructor() {
+                this.users = [
+                    {id: 1, name: "John", age: 25, occupation: "Engineer"},
+                    {id: 2, name: "Sarah", age: 30, occupation: "Doctor"},
+                    {id: 3, name: "Mike", age: 35, occupation: "Teacher"},
+                    {id: 4, name: "Emma", age: 28, occupation: "Designer"},
+                    {id: 5, name: "Alex", age: 32, occupation: "Developer"}
+                ];
+
+                this.items = [
+                    {id: 1, title: "The Puma Red Color Shoes", genre: "Action Sci-Fi", year: 1999, rating: 8.7, description: "A computer hacker learns about the true nature of reality"},
+                    {id: 2, title: "Inception", genre: "Action Sci-Fi Thriller", year: 2010, rating: 8.8, description: "A thief who enters people's dreams to steal secrets"},
+                    {id: 3, title: "The Notebook", genre: "Romance Drama", year: 2004, rating: 7.8, description: "A love story between two young people"},
+                    {id: 4, title: "Avengers", genre: "Action Adventure", year: 2012, rating: 8.0, description: "Superheroes team up to save the world"},
+                    {id: 5, title: "Titanic", genre: "Romance Drama", year: 1997, rating: 7.9, description: "A love story aboard the doomed ship"},
+                    {id: 6, title: "Interstellar", genre: "Sci-Fi Drama", year: 2014, rating: 8.6, description: "A team of explorers travel through a wormhole in space"},
+                    {id: 7, title: "The Dark Knight", genre: "Action Crime", year: 2008, rating: 9.0, description: "Batman faces the Joker in Gotham City"},
+                    {id: 8, title: "Forrest Gump", genre: "Drama Comedy", year: 1994, rating: 8.8, description: "The story of a man with a low IQ but good heart"}
+                ];
+
+                this.interactions = [
+                    {userId: 1, itemId: 1, rating: 5}, {userId: 1, itemId: 2, rating: 4}, {userId: 1, itemId: 4, rating: 4},
+                    {userId: 2, itemId: 3, rating: 5}, {userId: 2, itemId: 5, rating: 4}, {userId: 2, itemId: 8, rating: 5},
+                    {userId: 3, itemId: 1, rating: 4}, {userId: 3, itemId: 6, rating: 5}, {userId: 3, itemId: 7, rating: 4},
+                    {userId: 4, itemId: 2, rating: 3}, {userId: 4, itemId: 3, rating: 5}, {userId: 4, itemId: 5, rating: 4},
+                    {userId: 5, itemId: 1, rating: 5}, {userId: 5, itemId: 4, rating: 4}, {userId: 5, itemId: 7, rating: 5}
+                ];
+            }
+
+            // Collaborative Filtering
+            collaborativeFiltering(userId, numRecommendations) {
+                const userRatings = this.interactions.filter(i => i.userId == userId);
+                const userItemIds = userRatings.map(r => r.itemId);
+                
+                // Find similar users
+                const similarUsers = [];
+                for (let otherUserId = 1; otherUserId <= 5; otherUserId++) {
+                    if (otherUserId == userId) continue;
+                    
+                    const otherUserRatings = this.interactions.filter(i => i.userId == otherUserId);
+                    const commonItems = userRatings.filter(r => 
+                        otherUserRatings.some(or => or.itemId === r.itemId)
+                    );
+                    
+                    if (commonItems.length > 0) {
+                        let similarity = 0;
+                        commonItems.forEach(item => {
+                            const userRating = userRatings.find(r => r.itemId === item.itemId).rating;
+                            const otherRating = otherUserRatings.find(r => r.itemId === item.itemId).rating;
+                            similarity += 1 - Math.abs(userRating - otherRating) / 4;
+                        });
+                        similarity /= commonItems.length;
+                        similarUsers.push({userId: otherUserId, similarity});
+                    }
+                }
+                
+                // Get recommendations from similar users
+                similarUsers.sort((a, b) => b.similarity - a.similarity);
+                const recommendations = [];
+                
+                similarUsers.forEach(similarUser => {
+                    const theirRatings = this.interactions.filter(i => 
+                        i.userId == similarUser.userId && !userItemIds.includes(i.itemId)
+                    );
+                    theirRatings.forEach(rating => {
+                        const existing = recommendations.find(r => r.itemId === rating.itemId);
+                        if (existing) {
+                            existing.score += rating.rating * similarUser.similarity;
+                            existing.count++;
+                        } else {
+                            recommendations.push({
+                                itemId: rating.itemId,
+                                score: rating.rating * similarUser.similarity,
+                                count: 1
+                            });
+                        }
+                    });
+                });
+                
+                // Average scores and sort
+                recommendations.forEach(r => r.score /= r.count);
+                recommendations.sort((a, b) => b.score - a.score);
+                
+                return recommendations.slice(0, numRecommendations).map(r => 
+                    this.items.find(item => item.id === r.itemId)
+                );
+            }
+
+            // Content-Based Filtering
+            contentBasedFiltering(itemId, numRecommendations) {
+                const targetItem = this.items.find(item => item.id == itemId);
+                if (!targetItem) return [];
+                
+                const recommendations = this.items
+                    .filter(item => item.id != itemId)
+                    .map(item => {
+                        let similarity = 0;
+                        
+                        // Genre similarity
+                        const targetGenres = targetItem.genre.split(' ');
+                        const itemGenres = item.genre.split(' ');
+                        const commonGenres = targetGenres.filter(g => itemGenres.includes(g));
+                        similarity += commonGenres.length / Math.max(targetGenres.length, itemGenres.length);
+                        
+                        // Year similarity (normalize by decade)
+                        const yearDiff = Math.abs(targetItem.year - item.year);
+                        similarity += Math.max(0, 1 - yearDiff / 20);
+                        
+                        // Rating similarity
+                        const ratingDiff = Math.abs(targetItem.rating - item.rating);
+                        similarity += Math.max(0, 1 - ratingDiff / 2);
+                        
+                        return {item, similarity: similarity / 3};
+                    })
+                    .sort((a, b) => b.similarity - a.similarity)
+                    .slice(0, numRecommendations)
+                    .map(r => r.item);
+                
+                return recommendations;
+            }
+
+            // Hybrid Approach
+            hybridRecommendations(userId, numRecommendations) {
+                const collaborative = this.collaborativeFiltering(userId, Math.ceil(numRecommendations / 2));
+                const userRatings = this.interactions.filter(i => i.userId == userId);
+                
+                let contentBased = [];
+                if (userRatings.length > 0) {
+                    const highestRatedItem = userRatings.reduce((max, r) => 
+                        r.rating > max.rating ? r : max
+                    );
+                    contentBased = this.contentBasedFiltering(highestRatedItem.itemId, Math.floor(numRecommendations / 2));
+                }
+                
+                // Combine and deduplicate
+                const combined = [...collaborative];
+                contentBased.forEach(item => {
+                    if (!combined.find(c => c.id === item.id)) {
+                        combined.push(item);
+                    }
+                });
+                
+                return combined.slice(0, numRecommendations);
+            }
+
+            // Popular Items
+            getPopularItems(numRecommendations) {
+                return this.items
+                    .sort((a, b) => b.rating - a.rating)
+                    .slice(0, numRecommendations);
+            }
+
+            // Main recommendation method
+            getRecommendations(type, userId, itemId, numRecommendations) {
+                switch (type) {
+                    case 'collaborative':
+                        return this.collaborativeFiltering(userId, numRecommendations);
+                    case 'content':
+                        return this.contentBasedFiltering(itemId, numRecommendations);
+                    case 'hybrid':
+                        return this.hybridRecommendations(userId, numRecommendations);
+                    case 'popular':
+                        return this.getPopularItems(numRecommendations);
+                    default:
+                        return [];
+                }
+            }
+        }
+
+        // Initialize backend
+        const backend = new RecommendationBackend();
+
+        // Frontend JavaScript
+        document.getElementById('recommendationType').addEventListener('change', function() {
+            const type = this.value;
+            const userIdGroup = document.getElementById('userIdGroup');
+            const itemIdGroup = document.getElementById('itemIdGroup');
+            
+            if (type === 'content') {
+                userIdGroup.style.display = 'none';
+                itemIdGroup.style.display = 'block';
+            } else if (type === 'popular') {
+                userIdGroup.style.display = 'none';
+                itemIdGroup.style.display = 'none';
+            } else {
+                userIdGroup.style.display = 'block';
+                itemIdGroup.style.display = 'none';
+            }
+        });
+
+        document.getElementById('numRecommendations').addEventListener('input', function() {
+            document.getElementById('numDisplay').textContent = this.value;
+        });
+
+        function showLoading() {
+            document.getElementById('recommendationsContainer').innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Generating recommendations...</p>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            document.getElementById('recommendationsContainer').innerHTML = `
+                <div class="error">
+                    <strong>Error:</strong> ${message}
+                </div>
+            `;
+        }
+
+        function displayRecommendations(recommendations, type) {
+            const container = document.getElementById('recommendationsContainer');
+            
+            if (recommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="error">
+                        No recommendations found. Try different parameters.
+                    </div>
+                `;
+                return;
+            }
+
+            const html = `
+                <div class="success">
+                    Found ${recommendations.length} recommendations using ${type} method
+                </div>
+                <div class="recommendations-grid">
+                    ${recommendations.map(item => `
+                        <div class="recommendation-card">
+                            <h3>${item.title}</h3>
+                            <p><strong>Year:</strong> ${item.year}</p>
+                            <p><strong>Description:</strong> ${item.description}</p>
+                            <div>
+                                <span class="genre">${item.genre}</span>
+                                <span class="rating">★ ${item.rating}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        async function getRecommendations() {
+            const type = document.getElementById('recommendationType').value;
+            const userId = parseInt(document.getElementById('userId').value);
+            const itemId = parseInt(document.getElementById('itemId').value);
+            const numRecommendations = parseInt(document.getElementById('numRecommendations').value);
+            
+            showLoading();
+            
+            try {
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                const recommendations = backend.getRecommendations(type, userId, itemId, numRecommendations);
+                
+                const typeNames = {
+                    'collaborative': 'Collaborative Filtering',
+                    'content': 'Content-Based Filtering',
+                    'hybrid': 'Hybrid Approach',
+                    'popular': 'Popular Items'
+                };
+                
+                displayRecommendations(recommendations, typeNames[type]);
+                
+            } catch (error) {
+                showError('Failed to generate recommendations. Please try again.');
+                console.error('Error:', error);
+            }
+        }
+
+        // Initialize with popular recommendations
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('recommendationType').value = 'popular';
+                getRecommendations();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

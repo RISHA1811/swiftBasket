@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forget Password</title>
+</head>
+<body>
+    <form style="border:none; border-radius: 10%; text-align: center; width: max-content; padding:20px 22px; z-index: 2%; background-color: rgb(244, 240, 236);">
+  <!-- <input style="width: 100%; vertical-align: middle;" autofocus="1"  type="text" placeholder="Email Address or Phone Number" required> -->
+   <input style="line-height: 16px; width: 400px; height:50px; margin: 5px;" type="text" class="inputtext _55r1 _6luy" name="email" id="email" data-testid="royal-email" placeholder="Email address or phone number" autofocus="1" aria-label="Email address or phone number">
+  <br />
+  <input id="phone" style="line-height: 16px; width: 400px; height:50px; margin: 5px;" type="text" placeholder=" Reset Password" required>
+  <br />
+  
+    <p onclick="window.location.href='/signin';" id="submitbtn" style="margin-top: 2%; background-color: blue; color: white; width:100%; height:30px; text-decoration: none;">Go back</p>
+<script>
+  document.getElementById("submitbtn").addEventListener("click",function(){
+    alert("Your Password is Reset");
+  });
+  
+  </script>
+</body>
+</html>

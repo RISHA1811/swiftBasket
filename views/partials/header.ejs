@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftBasket</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="stylesheet" href="styles/header2.css">
+<style>
+   .first:hover{
+    background-color:rgb(63, 218, 63);
+    border:1px solid black;
+    border-radius:40%;
+    color:white;
+    font-size :50px;
+
+}
+.second:hover{
+    background-color:rgb(63, 218, 63);
+    border:1px solid black;
+    border-radius:40%;
+     font-size :50px;
+
+}
+.third:hover{
+    background-color:rgb(63, 218, 63);
+    border:1px solid black;
+    border-radius:40%;
+        font-size :50px;
+
+}
+.four:hover{
+    background-color:rgb(63, 218, 63);
+    border:1px solid black;
+    border-radius:40%;
+        font-size :50px;
+
+}
+.five:hover{
+    background-color:rgb(63, 218, 63);
+    border:1px solid black;
+    border-radius:40%;
+        font-size :50px;
+
+}
+.btn btn-primary:hover{
+
+  background-color: white;
+}
+.try{
+  margin-right: 5px;
+}
+.hang:hover{
+  border:10px double black;  
+}
+/* #dropdown-trigger:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+#dropdown_trigger::after{
+  font-size: 12px;
+  transition: transform 0.3s ease;
+  transform: rotate(180deg);
+} */
+
+.nav-item:hover{
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  transition: background-color 0.5s ease;
+}
+
+
+  </style>
+</head>
+<body >
+  <!-- <h1 class="nattu" style="text-align: center;"><i>S<i>wiftBasket</h1> -->
+        <header> 
+           <nav style="width: 90px; margin-left: 95%;" class="navbar navbar-dark bg-dark fixed-top">
+  <div class="container-fluid" style="height: 62px;">
+    <a class="navbar-brand" href="#" style="color: red;letter-spacing:3px;font-size:28px;"><i></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel" style="color:red;"><i>SwiftBasket</i></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <form style="display:flex;"  class="try" role="search">
+          <input style="width:100%;" id="search" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn btn-success" type="submit" id="searchinput">Search</button>
+        </form>
+
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li style="width:100%; background-color: white;" class="nav-item">
+            <a href="/weather">
+              <button class="hang" style="width: 100%;font-weight: bold;height:auto;" href="#" >&#x26C5 Todays weather</button>
+             </a>
+
+            <a href="/login">
+              <button class="hang" style="width: 100%;font-weight: bold;" href="#">Log in</button>
+             </a>
+          </li>
+          <li style="width:100%; background-color: white;border:none;" class="nav-item">
+          <a href="/signin">
+            <button class="hang" style="width: 100%; font-weight: bold;" href="#">Sign in</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white;border:none;" class="nav-item">
+          <a href="/fashion">
+            <button class="hang" style="width: 100%; font-weight: bold;" href="#">Fashion</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          <a href="/mobile">
+            <button class="hang" style="width: 100%; font-weight: bold;" href="#">Mobile</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          <a href="/index">
+            <button class="hang" style="width: 100%; font-weight: bold;" href="#">Home</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white;border:none; " class="nav-item">
+          <a href="/signin">
+            <button class="hang" style="width: 100%; font-weight: bold;" href="#">Deal</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          
+            <button onclick="window.location.href='/electronics';" class="hang" style="width: 100%; font-weight: bold;" href="#">Electronics</button>
+            
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          
+            <button onclick="window.location.href='/grocery';" class="hang" style="width: 100%; font-weight: bold;"  href="#">Grocery</button>
+            
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          
+            <button onclick="window.location.href='/beauty';" class="hang" style="width: 100%; font-weight: bold;" href="#">Beauty</button>
+            
+          </li>
+
+          <!-- <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          <a href="/signin">
+            <button class="hang" style="width: 100%; font-weight: bold;"  href="#">Books</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          <a href="/signin">
+            <button class="hang" style="width: 100%; font-weight: bold;"  href="#">Toys</button>
+            </a>
+          </li>
+
+          <li style="width:100%; background-color: white; border:none;" class="nav-item">
+          <a href="/signin">
+            <button class="hang" style="width: 100%; font-weight: bold;"  href="#">Appliances</button>
+            </a>
+          </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Shop by Category
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#">Mobiles,Computer</a></li>
+              <li><a class="dropdown-item" href="#">Tv,Appliances,Electronics</a></li>
+               <li><a class="dropdown-item" href="#">Men's Fashion </a></li>
+              <li><a class="dropdown-item" href="#">Women's Fashion</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">....</a></li>
+            </ul>
+          </li>
+        </ul>
+        
+        
+      
+      </div>
+    </div>
+  </div>
+</nav>
+
+          <div style="color: #FF0000; background-color:#FDBA1E;  display: flex;">
+          <img src="images/final2logo.jpeg" height="100px" width="150px">
+
+          <div style="margin-right: 10%;" class="container">
+          <header class="d-flex justify-content-center py-3">
+        <ul id="#newthing#dropdown-trigger" class="nav nav-pills" style="display:flex;gap:30px;padding-right:15px;padding-left:15px; background-color: blue; border: 2px solid black;">
+            
+        <li class="nav-item"><button style="background-color: blue;
+    color: white;
+    border: none;
+    font-weight: 900;
+        letter-spacing: 2px;
+
+    font-size: 20px" id="dropdown-trigger">HOME</button></li>
+        
+        <li onclick="window.location.href='/stocks';" class="nav-item"><button style="background-color: blue;
+    color: white;
+    border: none;
+    font-weight: 900;
+        letter-spacing: 2px;
+
+    font-size: 20px">STOCKS</button></li>
+        
+        
+        <li class="nav-item"><button style="background-color: blue;
+    color: white;
+    border: none;
+    font-weight: 900;
+        letter-spacing: 2px;
+
+    font-size: 20px" >PRICING</button></li>
+
+        <li class="nav-item"><button style="background-color: blue;
+    color: white;
+    border: none;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 20px" >FAQS</button></li>
+
+        <li class="nav-item"><button style="background-color: blue;
+    color: white;
+    border: none;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 20px" >ABOUT</button></li>
+      </ul>
+           </header>
+          </div>
+          </div>
+          <br />
+
+
+
+            
+       
+
+        <marquee direction="left" loop="infinite" scrollmount="2" style="font-weight: bolder;" >
+          <div style="display: flex; gap: 2%; height:25px;">
+              <p style="border:4mm ridge rbga(211,220,50,0.6); font-size: 20px;"><em>50% SALE ON EVERY PRODUCT</em></p>
+              <p style="border:4mm ridge rbga(211,220,50,0.6); font-size: 20px;"><em>50% SALE ON EVERY PRODUCT</em></p>
+                            <p style="border:4mm ridge rbga(211,220,50,0.6); font-size: 20px;"><em>50% SALE ON EVERY PRODUCT</em></p>
+                                          <p style="border:4mm ridge rbga(211,220,50,0.6); font-size: 20px;"><em>50% SALE ON EVERY PRODUCT</em></p>
+                                                        <p style="border:4mm ridge rbga(211,220,50,0.6); font-size: 20px;"><em>50% SALE ON EVERY PRODUCT</em></p>
+
+
+
+            </div>
+        </marquee>
+
+        <script>
+        //  async function convertCurrency(){
+        //   const res= await fetch("https://v6.exchangerate-api.com/v6/93803486deb9ac5432746efc/latest/USD");
+        //   const data =await res.json();
+        //   const usdToInr = data.conversion_rates.INR;
+        //   alert('1 USD =${usdToInr} INR');
+        //  }
+        //  convertCurrency(5550);
+
+const products = [
+  { name: "Nike Running Shoes", price: 2999, category: "Footwear", rating: 4.5 },
+  { name: "Adidas Sneakers", price: 2499, category: "Footwear", rating: 4.2 },
+  { name: "Puma Sports T-shirt", price: 899, category: "Clothing", rating: 4.0 },
+  { name: "Levi's Slim Fit Jeans", price: 1999, category: "Clothing", rating: 4.3 },
+  { name: "Apple iPhone 14", price: 69999, category: "Electronics", rating: 4.8 },
+  { name: "Samsung Galaxy S22", price: 62999, category: "Electronics", rating: 4.6 },
+  { name: "Sony Bluetooth Headphones", price: 3499, category: "Accessories", rating: 4.4 },
+  { name: "Boat Smart Watch", price: 2499, category: "Electronics", rating: 4.1 },
+  { name: "HP Laptop 15s", price: 45999, category: "Computers", rating: 4.5 },
+  { name: "Logitech Wireless Mouse", price: 799, category: "Accessories", rating: 4.3 },
+  { name: "Redmi Smart TV 43\"", price: 22999, category: "Electronics", rating: 4.5 },
+  { name: "ASUS Gaming Keyboard", price: 1899, category: "Computers", rating: 4.2 },
+  { name: "Fossil Analog Watch", price: 7999, category: "Accessories", rating: 4.6 },
+  { name: "Wildcraft Backpack", price: 1499, category: "Accessories", rating: 4.4 },
+  { name: "Canon DSLR Camera", price: 42999, category: "Photography", rating: 4.7 },
+  { name: "Reebok Gym Shorts", price: 749, category: "Clothing", rating: 4.1 },
+  { name: "Mi Power Bank 20000mAh", price: 1699, category: "Electronics", rating: 4.5 },
+  { name: "Dell Monitor 24-inch", price: 10999, category: "Computers", rating: 4.4 },
+  { name: "Philips Trimmer", price: 1199, category: "Personal Care", rating: 4.2 },
+  { name: "Amazon Echo Dot 5th Gen", price: 4499, category: "Smart Home", rating: 4.6 }
+];
+
+// Get random product name
+const random = Math.floor(Math.random() * products.length);
+const randomProductName = products[random].name;
+
+// Display the random product (for testing purposes)
+console.log("Random product:", randomProductName);
+
+// Get DOM elements
+
+const searchButton = document.getElementById("searchinput");
+const searchInput = document.getElementById("search");
+
+// Add event listener to search button
+searchButton.addEventListener("click", () => {
+  // Get the current input value when button is clicked
+  const inputValue = searchInput.value.trim();
+  
+  if (randomProductName === inputValue) {
+    alert("Yes, the search is successful!");
+  } else {
+    alert("No, not successful. Try: " + randomProductName);
+  }
+});
+ setTimeout(() => {
+            showNotification('Welcome to SwiftBasket');
+        }, 1000);
+
+         </script>
+
+ 
+<br />
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+</body>
+</html>
